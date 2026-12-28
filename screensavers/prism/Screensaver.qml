@@ -1,0 +1,22 @@
+import QtQuick
+
+Item {
+  id: root
+
+  property real time: 0
+  property int fps: 30
+  property var colors: ({})
+  property string branding: ""
+
+  ShaderEffect {
+    anchors.fill: parent
+    blending: false
+    property color uBg: root.colors.background ?? "#121212"
+    property color uFg: root.colors.foreground ?? "#bebebe"
+    property color uAccent: root.colors.accent ?? "#e68e0d"
+    property color uWarm: root.colors.yellow ?? root.colors.orange ?? root.colors.accent ?? "#d4a24c"
+    property real uTime: root.time % 3600.0
+    property real uAspect: width / Math.max(1, height)
+    fragmentShader: "prism.frag.qsb"
+  }
+}
