@@ -13,6 +13,9 @@ Item {
   property int activeScene: 0
   property bool triptychMode: false
   property bool fallbackMode: false
+  property double openedAtMs: 0
+  property real anchorX: -1
+  property real anchorY: -1
 
   readonly property var sceneUrls: [
     Qt.resolvedUrl("shaders/topograph.frag.qsb"),
@@ -20,8 +23,9 @@ Item {
     Qt.resolvedUrl("shaders/eclipse.frag.qsb")
   ]
   readonly property string systemClockFormat: {
-    const layout = root.shell && root.shell.shellConfig && root.shell.shellConfig.bar
-      && root.shell.shellConfig.bar.layout
+    const layout = (root.shell && root.shell.barConfig && root.shell.barConfig.layout)
+      || (root.shell && root.shell.shellConfig && root.shell.shellConfig.bar
+        && root.shell.shellConfig.bar.layout)
     if (!layout) return ""
     const sections = ["left", "centerBegin", "center", "centerEnd", "right", "tray"]
     for (let i = 0; i < sections.length; i++) {
@@ -37,6 +41,9 @@ Item {
   }
 
   function open(payloadJson) {
+    root.openedAtMs = Date.now()
+    root.anchorX = -1
+    root.anchorY = -1
     root.opened = true
     Qt.callLater(function() { keyCatcher.forceActiveFocus() })
   }
@@ -120,7 +127,26 @@ Item {
 
     MouseArea {
       anchors.fill: parent
+      hoverEnabled: true
       onClicked: root.dismiss()
+      onPositionChanged: function(mouse) {
+        if (!root.opened) return
+        if (Date.now() - root.openedAtMs < 700) {
+          if (root.anchorX < 0) {
+            root.anchorX = mouse.x
+            root.anchorY = mouse.y
+          }
+          return
+        }
+        if (root.anchorX < 0) {
+          root.anchorX = mouse.x
+          root.anchorY = mouse.y
+          return
+        }
+        const dx = mouse.x - root.anchorX
+        const dy = mouse.y - root.anchorY
+        if (dx * dx + dy * dy > 18 * 18) root.dismiss()
+      }
     }
 
     Item {

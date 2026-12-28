@@ -2,21 +2,27 @@
 
 ![Shader Trio — TOPOGRAPH, MONOLITH, ECLIPSE](docs/preview.gif)
 
-
 Three theme-reactive Qt 6 GLSL shader screensavers that adapt automatically to every Omarchy dark and light theme — plus a 1:1 59 FPS pure-CPU fallback when there is no GPU.
 
 Compatible with **both Omarchy `4.6` (`stable`)** and **Omarchy `edge` (`Screensaver.qml`)**.
 
 ---
 
-## Omarchy `4.6` (`stable`) — Fullscreen Overlay Plugin
+## Omarchy `4.6` (`stable`) — Automatic Idle & Overlay Plugin
 
 Install and enable all three screensavers as one plugin:
 ```bash
 omarchy plugin add https://github.com/aristotelianay/omarchy-shader-screensavers --enable
 ```
 
-### Launch & Pick a Screensaver
+### Automatic Idle Screensaver
+Once enabled, `Service.qml` automatically watches your configured `idle.screensaver` timeout in `~/.config/omarchy/shell.json` (default `150s`), launches your shader screensaver 2 seconds before Omarchy's built-in Rust screensaver would fire, and holds a Wayland `IdleInhibitor` so the default screensaver never interrupts it.
+
+- Automatically respects `stay-awake`, browser/video inhibitors, `omarchy toggle screensaver`, screen lock state, and your `idle.lock` timeout.
+- Move the mouse, click, or press `Esc` / `Space` / `Enter` to dismiss.
+- The subtle corner clock automatically matches your Omarchy bar clock format (`omarchy.clock`) and system locale.
+
+### Manual Launch & Picking a Screensaver
 Toggle anytime from a terminal:
 ```bash
 omarchy-shell shell toggle aristotelianay.shader-trio "{}"
@@ -28,12 +34,10 @@ While open, pick which screensaver is shown:
 - `3` — **Eclipse** (orbital solar corona & Bauhaus sumi-ink light edition)
 - `S` — **Tri-view** (all three side by side)
 - `F` — **Toggle 1:1 59 FPS pure-CPU fallback** (zero shaders required)
-- `Esc` / `Space` / `Enter` / Click — Dismiss
-
-*(The corner clock follows your Omarchy bar clock format / system locale automatically, and a Wayland `IdleInhibitor` suppresses the default idle screensaver while open.)*
+- `Esc` / `Space` / `Enter` / Mouse Move / Click — Dismiss
 
 ### Optional Hotkey (`~/.config/hypr/bindings.lua`)
-Bind a single shortcut to toggle the overlay from anywhere:
+Bind a single shortcut to toggle the screensaver from anywhere:
 ```lua
 o.bind("SUPER + ALT + S", "Shader Screensaver", { panel = "aristotelianay.shader-trio" })
 ```

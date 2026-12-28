@@ -6,9 +6,11 @@
   "author": "aristotelianay",
   "description": "Theme-reactive Qt 6 GLSL shader screensaver trio with GPU-less fallback",
   "kinds": [
-    "overlay"
+    "overlay",
+    "service"
   ],
   "entryPoints": {
-    "overlay": "Overlay.qml"
+    "overlay": "Overlay.qml",
+    "service": "Service.qml"
   }
 }
