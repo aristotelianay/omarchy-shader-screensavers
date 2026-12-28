@@ -1,5 +1,8 @@
 # Shader Trio — Omarchy Screensavers (`TOPOGRAPH` · `MONOLITH` · `ECLIPSE`)
 
+![Shader Trio — TOPOGRAPH, MONOLITH, ECLIPSE](docs/preview.gif)
+
+
 Three theme-reactive Qt 6 GLSL shader screensavers that adapt automatically to every Omarchy dark and light theme — plus a 1:1 59 FPS pure-CPU fallback when there is no GPU.
 
 Compatible with **both Omarchy `4.6` (`stable`)** and **Omarchy `edge` (`Screensaver.qml`)**.
@@ -27,7 +30,7 @@ While open, pick which screensaver is shown:
 - `F` — **Toggle 1:1 59 FPS pure-CPU fallback** (zero shaders required)
 - `Esc` / `Space` / `Enter` / Click — Dismiss
 
-*(The corner clock follows your configured Omarchy bar clock format / system locale automatically.)*
+*(The corner clock follows your Omarchy bar clock format / system locale automatically, and a Wayland `IdleInhibitor` suppresses the default idle screensaver while open.)*
 
 ### Optional Hotkey (`~/.config/hypr/bindings.lua`)
 Bind a single shortcut to toggle the overlay from anywhere:

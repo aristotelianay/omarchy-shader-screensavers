@@ -48,6 +48,11 @@ Item {
   }
   function toggle() { if (root.opened) root.dismiss(); else root.open("{}") }
 
+  IdleInhibitor {
+    enabled: root.opened
+    window: panel
+  }
+
   OverlayWindow {
     id: panel
     shown: root.opened
