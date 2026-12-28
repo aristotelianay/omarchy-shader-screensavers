@@ -1,19 +1,17 @@
 # Shader Trio — Omarchy Screensavers (`TOPOGRAPH` · `MONOLITH` · `ECLIPSE`)
 
-Three theme-reactive Qt 6 GLSL shader screensavers that adapt automatically to every Omarchy dark and light theme — plus a 1:1 59 FPS pure-CPU fallback when there is no GPU.
+Three theme-reactive Qt 6 GLSL shader screensavers for **Omarchy `4.6` (`stable`)**, packaged as a single fullscreen `omarchy-shell` overlay plugin. Adapts automatically to every dark and light Omarchy theme — plus a 1:1 59 FPS pure-CPU fallback when there is no GPU.
 
-Compatible with **both Omarchy `4.6` (`stable`)** and **Omarchy `edge` (`Screensaver.qml`)**.
+## Install
 
----
-
-## Omarchy `4.6` (`stable`) — Fullscreen Overlay Plugin
-
-Install and enable all three screensavers as one plugin:
 ```bash
 omarchy plugin add https://github.com/aristotelianay/omarchy-shader-screensavers --enable
 ```
 
-### Launch & Pick a Screensaver
+*(If updating an existing install, run `omarchy plugin update aristotelianay.shader-trio && omarchy restart shell`.)*
+
+## Launch & Pick a Screensaver
+
 Toggle anytime from a terminal:
 ```bash
 omarchy-shell shell toggle aristotelianay.shader-trio "{}"
@@ -27,30 +25,11 @@ While open, pick which screensaver is shown:
 - `F` — **Toggle 1:1 59 FPS pure-CPU fallback** (zero shaders required)
 - `Esc` / `Space` / `Enter` / Click — Dismiss
 
-*(The corner clock follows your configured Omarchy bar clock format / system locale automatically.)*
+The subtle corner clock automatically matches your Omarchy bar clock format (`omarchy.clock`) and system locale.
 
-### Optional Hotkey (`~/.config/hypr/bindings.lua`)
-Bind a single shortcut to toggle the overlay from anywhere:
+## Optional Hotkey (`~/.config/hypr/bindings.lua`)
+
+Bind a single shortcut to toggle the screensaver from anywhere:
 ```lua
 o.bind("SUPER + ALT + S", "Shader Screensaver", { panel = "aristotelianay.shader-trio" })
 ```
-
----
-
-## Omarchy `edge` — Native Idle `Screensaver.qml` Packages
-
-On Omarchy `edge`, install any or all of the standalone packages so Omarchy runs your pick automatically on idle:
-```bash
-omarchy screensaver install https://github.com/aristotelianay/omarchy-topograph-screensaver
-omarchy screensaver install https://github.com/aristotelianay/omarchy-monolith-screensaver
-omarchy screensaver install https://github.com/aristotelianay/omarchy-eclipse-screensaver
-```
-
-List and pick your active idle screensaver anytime:
-```bash
-omarchy screensaver list
-omarchy screensaver set topograph   # or: monolith / eclipse
-omarchy screensaver current
-omarchy launch screensaver force
-```
-Or pick from the Omarchy menu: **Style → Screensaver**.
