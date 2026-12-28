@@ -18,8 +18,8 @@ Item {
   property real anchorY: -1
 
   readonly property var sceneUrls: [
-    Qt.resolvedUrl("shaders/topograph.frag.qsb"),
-    Qt.resolvedUrl("shaders/monolith.frag.qsb"),
+    Qt.resolvedUrl("shaders/aether.frag.qsb"),
+    Qt.resolvedUrl("shaders/prism.frag.qsb"),
     Qt.resolvedUrl("shaders/eclipse.frag.qsb")
   ]
   readonly property string systemClockFormat: {

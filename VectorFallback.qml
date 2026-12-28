@@ -16,14 +16,14 @@ Item {
     anchors.fill: parent
     active: root.visible
     sourceComponent: root.variant === 1
-      ? monolithComponent
-      : (root.variant === 2 ? eclipseComponent : topographComponent)
+      ? prismComponent
+      : (root.variant === 2 ? eclipseComponent : aetherComponent)
   }
 
   Component {
-    id: topographComponent
+    id: aetherComponent
 
-    CpuTopograph {
+    CpuAether {
       elapsed: root.elapsed
       bgColor: root.bgColor
       fgColor: root.fgColor
@@ -33,9 +33,9 @@ Item {
   }
 
   Component {
-    id: monolithComponent
+    id: prismComponent
 
-    CpuMonolith {
+    CpuPrism {
       elapsed: root.elapsed
       bgColor: root.bgColor
       fgColor: root.fgColor

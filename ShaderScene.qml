@@ -1,11 +1,13 @@
 import QtQuick
+import QtQuick.Window
 import qs.Commons
 import qs.Commons as Commons
 
 Item {
   id: root
 
-  property url shaderUrl: Qt.resolvedUrl("shaders/topograph.frag.qsb")
+  readonly property real dpr: Math.min(Math.max(Screen.devicePixelRatio || 1.0, 1.0), 2.0)
+  property url shaderUrl: Qt.resolvedUrl("shaders/aether.frag.qsb")
   property int fallbackVariant: 0
   property bool fallbackMode: false
   property bool compact: false
@@ -72,7 +74,7 @@ Item {
       anchors.fill: parent
       layer.enabled: true
       layer.smooth: true
-      layer.textureSize: Qt.size(Math.max(1, Math.round(width * 0.75)), Math.max(1, Math.round(height * 0.75)))
+      layer.textureSize: Qt.size(Math.max(1, Math.round(width * root.dpr)), Math.max(1, Math.round(height * root.dpr)))
       property real uTime: root.elapsed
       property real uAspect: height > 0 ? width / height : 1.0
       property color uBg: root.bgColor
