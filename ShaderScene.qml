@@ -13,19 +13,28 @@ Item {
   property color fgColor: Commons.Color.foreground
   property color accentColor: Commons.Color.accent
   property color warmColor: Commons.Color.warning
-  property string titleText: "TOPOGRAPH"
   property string fontFamily: Style.font.menuFamily
+  property string clockFormat: ""
   property bool active: true
   property real elapsed: 0
   property string clockText: currentClockText()
   property int lastClockSecond: -1
 
   function currentClockText() {
-    var now = new Date()
-    return String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0")
+    const now = new Date()
+    const loc = Qt.locale()
+    let fmt = ""
+    if (root.clockFormat) {
+      const stripped = root.clockFormat.replace(/'[^']*'/g, "")
+      const match = stripped.match(/[Hh]{1,2}:mm(?::ss)?(?:\s*[Aa][Pp])?/)
+      if (match) fmt = match[0]
+    }
+    if (!fmt) fmt = loc.timeFormat(Locale.ShortFormat)
+    return now.toLocaleTimeString(loc, fmt)
   }
 
   onActiveChanged: if (root.active) root.clockText = root.currentClockText()
+  onClockFormatChanged: root.clockText = root.currentClockText()
 
   Behavior on bgColor { ColorAnimation { duration: 450; easing.type: Easing.InOutCubic } }
   Behavior on fgColor { ColorAnimation { duration: 450; easing.type: Easing.InOutCubic } }
@@ -86,31 +95,17 @@ Item {
     variant: root.fallbackVariant
   }
 
-  Column {
+  Text {
+    visible: !root.compact
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    anchors.margins: root.compact ? 18 : 34
-    spacing: Style.spacing.xs
-
-    Text {
-      textFormat: Text.PlainText
-      text: root.titleText
-      font.family: root.fontFamily
-      font.pixelSize: root.compact ? Style.font.caption : Style.font.body
-      font.letterSpacing: root.compact ? 3 : 5
-      color: root.fgColor
-      opacity: 0.65
-    }
-
-    Text {
-      visible: !root.compact
-      textFormat: Text.PlainText
-      text: root.clockText
-      font.family: root.fontFamily
-      font.pixelSize: Style.font.caption
-      font.letterSpacing: 3
-      color: root.fgColor
-      opacity: 0.38
-    }
+    anchors.margins: 34
+    textFormat: Text.PlainText
+    text: root.clockText
+    font.family: root.fontFamily
+    font.pixelSize: Style.font.caption
+    font.letterSpacing: 2.5
+    color: root.fgColor
+    opacity: 0.45
   }
 }

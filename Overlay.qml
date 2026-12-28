@@ -14,12 +14,27 @@ Item {
   property bool triptychMode: false
   property bool fallbackMode: false
 
-  readonly property var sceneTitles: ["TOPOGRAPH", "MONOLITH", "ECLIPSE"]
   readonly property var sceneUrls: [
     Qt.resolvedUrl("shaders/topograph.frag.qsb"),
     Qt.resolvedUrl("shaders/monolith.frag.qsb"),
     Qt.resolvedUrl("shaders/eclipse.frag.qsb")
   ]
+  readonly property string systemClockFormat: {
+    const layout = root.shell && root.shell.shellConfig && root.shell.shellConfig.bar
+      && root.shell.shellConfig.bar.layout
+    if (!layout) return ""
+    const sections = ["left", "centerBegin", "center", "centerEnd", "right", "tray"]
+    for (let i = 0; i < sections.length; i++) {
+      const items = layout[sections[i]]
+      if (!items || !items.length) continue
+      for (let j = 0; j < items.length; j++) {
+        const entry = items[j]
+        if (entry && entry.id === "omarchy.clock" && typeof entry.format === "string")
+          return entry.format
+      }
+    }
+    return ""
+  }
 
   function open(payloadJson) {
     root.opened = true
@@ -45,7 +60,7 @@ Item {
       fallbackMode: root.fallbackMode
       fallbackVariant: root.activeScene
       shaderUrl: root.sceneUrls[root.activeScene]
-      titleText: root.sceneTitles[root.activeScene]
+      clockFormat: root.systemClockFormat
       bgColor: Commons.Color.background
       fgColor: Commons.Color.foreground
       accentColor: Commons.Color.accent
@@ -76,7 +91,7 @@ Item {
             fallbackMode: root.fallbackMode
             fallbackVariant: pane.index
             shaderUrl: root.sceneUrls[pane.index]
-            titleText: root.sceneTitles[pane.index]
+            clockFormat: root.systemClockFormat
             bgColor: Commons.Color.background
             fgColor: Commons.Color.foreground
             accentColor: Commons.Color.accent
