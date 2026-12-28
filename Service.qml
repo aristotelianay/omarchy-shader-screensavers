@@ -10,6 +10,7 @@ Item {
   property var manifest: null
 
   readonly property string pluginId: (manifest && manifest.id) || "aristotelianay.shader-trio"
+  readonly property bool sessionLocked: !!(root.shell && root.shell.sessionLocked)
   property int screensaverSeconds: 150
   property int lockSeconds: 300
   property bool autoSummoned: false
@@ -43,7 +44,7 @@ Item {
       return
     }
     root.pendingRearm = false
-    if (root.triggerTimeout > 0 && !(root.shell && root.shell.sessionLocked))
+    if (root.triggerTimeout > 0 && !root.sessionLocked)
       idleMonitorRearmTimer.restart()
   }
 
@@ -61,6 +62,12 @@ Item {
   }
 
   onTriggerTimeoutChanged: retimeIdleMonitor()
+  onSessionLockedChanged: {
+    autoLockTimer.stop()
+    root.autoSummoned = false
+    if (root.shell && root.shell.isPluginOpen(root.pluginId))
+      root.shell.hide(root.pluginId)
+  }
 
   FileView {
     id: shellConfigFile
@@ -75,7 +82,7 @@ Item {
     id: idleMonitor
     timeout: Math.max(1, root.triggerTimeout)
     enabled: root.triggerTimeout > 0
-      && !(root.shell && root.shell.sessionLocked)
+      && !root.sessionLocked
       && !idleMonitorRearmTimer.running
     respectInhibitors: true
     onIsIdleChanged: {

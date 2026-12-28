@@ -16,6 +16,11 @@ Item {
   property double openedAtMs: 0
   property real anchorX: -1
   property real anchorY: -1
+  readonly property bool sessionLocked: !!(root.shell && root.shell.sessionLocked)
+
+  onSessionLockedChanged: {
+    if (root.opened) root.dismiss()
+  }
 
   readonly property var sceneUrls: [
     Qt.resolvedUrl("shaders/aether.frag.qsb"),
@@ -43,6 +48,7 @@ Item {
   }
 
   function open(payloadJson) {
+    if (root.sessionLocked) return
     root.openedAtMs = Date.now()
     root.anchorX = -1
     root.anchorY = -1
