@@ -20,7 +20,9 @@ Item {
   readonly property var sceneUrls: [
     Qt.resolvedUrl("shaders/aether.frag.qsb"),
     Qt.resolvedUrl("shaders/prism.frag.qsb"),
-    Qt.resolvedUrl("shaders/eclipse.frag.qsb")
+    Qt.resolvedUrl("shaders/eclipse.frag.qsb"),
+    Qt.resolvedUrl("shaders/topograph.frag.qsb"),
+    Qt.resolvedUrl("shaders/monolith.frag.qsb")
   ]
   readonly property string systemClockFormat: {
     const layout = (root.shell && root.shell.barConfig && root.shell.barConfig.layout)
@@ -85,12 +87,12 @@ Item {
       visible: root.triptychMode
 
       Repeater {
-        model: 3
+        model: 5
 
         Item {
           id: pane
           required property int index
-          width: (parent.width - 2) / 3 + (index === 2 ? 0 : 1)
+          width: (parent.width - 4) / 5 + (index === 4 ? 0 : 1)
           height: parent.height
 
           ShaderScene {
@@ -113,7 +115,7 @@ Item {
 
           Rectangle {
             id: divider
-            visible: pane.index < 2
+            visible: pane.index < 4
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.right: parent.right
@@ -156,7 +158,7 @@ Item {
 
       Keys.priority: Keys.BeforeItem
       Keys.onPressed: function(event) {
-        if (event.key === Qt.Key_1 || event.key === Qt.Key_2 || event.key === Qt.Key_3) {
+        if (event.key >= Qt.Key_1 && event.key <= Qt.Key_5) {
           root.activeScene = event.key - Qt.Key_1
           root.triptychMode = false
           event.accepted = true

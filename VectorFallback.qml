@@ -17,7 +17,11 @@ Item {
     active: root.visible
     sourceComponent: root.variant === 1
       ? prismComponent
-      : (root.variant === 2 ? eclipseComponent : aetherComponent)
+      : (root.variant === 2
+        ? eclipseComponent
+        : (root.variant === 3
+          ? topographComponent
+          : (root.variant === 4 ? monolithComponent : aetherComponent)))
   }
 
   Component {
@@ -48,6 +52,30 @@ Item {
     id: eclipseComponent
 
     CpuEclipse {
+      elapsed: root.elapsed
+      bgColor: root.bgColor
+      fgColor: root.fgColor
+      accentColor: root.accentColor
+      warmColor: root.warmColor
+    }
+  }
+
+  Component {
+    id: topographComponent
+
+    CpuTopograph {
+      elapsed: root.elapsed
+      bgColor: root.bgColor
+      fgColor: root.fgColor
+      accentColor: root.accentColor
+      warmColor: root.warmColor
+    }
+  }
+
+  Component {
+    id: monolithComponent
+
+    CpuMonolith {
       elapsed: root.elapsed
       bgColor: root.bgColor
       fgColor: root.fgColor

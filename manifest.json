@@ -4,7 +4,7 @@
   "name": "Shader Trio",
   "version": "0.1.0",
   "author": "aristotelianay",
-  "description": "Theme-reactive Qt 6 GLSL shader screensaver trio with GPU-less fallback",
+  "description": "Five theme-reactive Qt 6 GLSL shader screensavers (Aether, Prism, Eclipse, Topograph, Monolith) with 59 FPS CPU fallback",
   "kinds": [
     "overlay",
     "service"
