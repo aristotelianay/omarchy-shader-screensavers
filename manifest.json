@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "aristotelianay.shader-trio",
+  "name": "Shader Trio",
+  "version": "0.1.0",
+  "author": "aristotelianay",
+  "description": "Theme-reactive Qt 6 GLSL shader screensaver trio with GPU-less fallback",
+  "kinds": [
+    "overlay"
+  ],
+  "entryPoints": {
+    "overlay": "Overlay.qml"
+  }
+}

@@ -1,0 +1,131 @@
+import Quickshell.Wayland
+import QtQuick
+import qs.Commons
+import qs.Commons as Commons
+import qs.Ui
+
+Item {
+  id: root
+
+  property var shell: null
+  property var manifest: null
+  property bool opened: false
+  property int activeScene: 0
+  property bool triptychMode: false
+  property bool fallbackMode: false
+
+  readonly property var sceneTitles: ["TOPOGRAPH", "MONOLITH", "ECLIPSE"]
+  readonly property var sceneUrls: [
+    Qt.resolvedUrl("shaders/topograph.frag.qsb"),
+    Qt.resolvedUrl("shaders/monolith.frag.qsb"),
+    Qt.resolvedUrl("shaders/eclipse.frag.qsb")
+  ]
+
+  function open(payloadJson) {
+    root.opened = true
+    Qt.callLater(function() { keyCatcher.forceActiveFocus() })
+  }
+  function close() { root.opened = false }
+  function dismiss() {
+    root.opened = false
+    if (root.shell && typeof root.shell.hide === "function")
+      root.shell.hide((root.manifest && root.manifest.id) || "aristotelianay.shader-trio")
+  }
+  function toggle() { if (root.opened) root.dismiss(); else root.open("{}") }
+
+  OverlayWindow {
+    id: panel
+    shown: root.opened
+    WlrLayershell.namespace: "omarchy-shader-trio"
+
+    ShaderScene {
+      anchors.fill: parent
+      visible: !root.triptychMode
+      active: root.opened && !root.triptychMode
+      fallbackMode: root.fallbackMode
+      fallbackVariant: root.activeScene
+      shaderUrl: root.sceneUrls[root.activeScene]
+      titleText: root.sceneTitles[root.activeScene]
+      bgColor: Commons.Color.background
+      fgColor: Commons.Color.foreground
+      accentColor: Commons.Color.accent
+      warmColor: Commons.Color.warning
+      fontFamily: Style.font.menuFamily
+    }
+
+    Row {
+      anchors.fill: parent
+      visible: root.triptychMode
+
+      Repeater {
+        model: 3
+
+        Item {
+          id: pane
+          required property int index
+          width: (parent.width - 2) / 3 + (index === 2 ? 0 : 1)
+          height: parent.height
+
+          ShaderScene {
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+            anchors.right: divider.visible ? divider.left : parent.right
+            active: root.opened && root.triptychMode
+            compact: true
+            fallbackMode: root.fallbackMode
+            fallbackVariant: pane.index
+            shaderUrl: root.sceneUrls[pane.index]
+            titleText: root.sceneTitles[pane.index]
+            bgColor: Commons.Color.background
+            fgColor: Commons.Color.foreground
+            accentColor: Commons.Color.accent
+            warmColor: Commons.Color.warning
+            fontFamily: Style.font.menuFamily
+          }
+
+          Rectangle {
+            id: divider
+            visible: pane.index < 2
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.right: parent.right
+            width: 1
+            color: Commons.Color.foreground
+            opacity: 0.16
+          }
+        }
+      }
+    }
+
+    MouseArea {
+      anchors.fill: parent
+      onClicked: root.dismiss()
+    }
+
+    Item {
+      id: keyCatcher
+      anchors.fill: parent
+      focus: true
+
+      Keys.priority: Keys.BeforeItem
+      Keys.onPressed: function(event) {
+        if (event.key === Qt.Key_1 || event.key === Qt.Key_2 || event.key === Qt.Key_3) {
+          root.activeScene = event.key - Qt.Key_1
+          root.triptychMode = false
+          event.accepted = true
+        } else if (event.key === Qt.Key_S) {
+          root.triptychMode = !root.triptychMode
+          event.accepted = true
+        } else if (event.key === Qt.Key_F) {
+          root.fallbackMode = !root.fallbackMode
+          event.accepted = true
+        } else if (event.key === Qt.Key_Escape || event.key === Qt.Key_Space
+          || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+          root.dismiss()
+          event.accepted = true
+        }
+      }
+    }
+  }
+}
